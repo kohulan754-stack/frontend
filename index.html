@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1110">
+  <meta name="description" content="MOVE MATE — small daily actions, stronger campus habits.">
+  <title>MOVE MATE | Campus Fitness Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard" aria-label="MOVE MATE home">
+        <span class="brand-mark">M</span>
+        <span><strong>MOVE MATE</strong><small>STRONGER CAMPUS HABITS</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span> Overview</button>
+        <button class="nav-item" data-page="mission"><span class="nav-icon">✳</span> Daily mission</button>
+        <button class="nav-item" data-page="progress"><span class="nav-icon">↗</span> My progress</button>
+        <button class="nav-item" data-page="team"><span class="nav-icon">◎</span> Team challenge</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-icon">✦</span>
+          <strong>Small steps count.</strong>
+          <p>Consistency is built one manageable action at a time.</p>
+        </div>
+        <button class="nav-item" data-page="profile"><span class="nav-icon">⚙</span> Profile & settings</button>
+        <div class="sidebar-user">
+          <div class="avatar" id="sidebarAvatar">K</div>
+          <div class="user-meta"><strong id="sidebarName">Campus mover</strong><small>MOVE MATE member</small></div>
+          <span class="online-dot"></span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuToggle" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="pageCrumb">Overview</strong></div>
+        <div class="topbar-right"><span class="today-label" id="todayLabel"></span><div class="top-avatar" id="topAvatar">K</div></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="pulse"></span> YOUR CAMPUS WELLNESS SPACE</div><h1 id="welcomeTitle">A little movement goes a long way.</h1><p class="muted">Make today count, at your own pace.</p></div>
+          <button class="button button-secondary" data-page="profile">Edit preferences <span>↗</span></button>
+        </div>
+        <div class="hero-card">
+          <div class="hero-copy"><span class="hero-tag">TODAY'S FOCUS</span><h2 id="heroMissionTitle">Your next small step starts here.</h2><p id="heroMissionDescription">Choose a manageable mission and make room for movement today.</p><button class="button button-primary" data-page="mission">View today's mission <span>→</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-circle"><span>MOVE</span><strong>+</strong></div><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✳</span></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR SNAPSHOT</div><h2>This week's momentum</h2></div><button class="text-button" data-page="progress">See progress <span>→</span></button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Completed missions</span><span class="stat-icon green">✓</span></div><strong id="statCompleted">0</strong><small class="muted">All-time completions</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Active days</span><span class="stat-icon purple">◷</span></div><strong id="statDays">0<span class="stat-unit">/ 7</span></strong><small class="muted">This week</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Movement minutes</span><span class="stat-icon orange">↗</span></div><strong id="statMinutes">0</strong><small class="muted">Self-reported this week</small></article>
+        </div>
+        <div class="lower-grid">
+          <article class="panel week-panel"><div class="panel-heading"><div><div class="eyebrow">KEEP YOUR RHYTHM</div><h3>Weekly activity</h3></div><span class="subtle-pill">Last 7 days</span></div><div class="week-bars" id="weekBars"></div><div class="chart-legend"><span><i></i> Completed activity</span><span class="muted" id="weekSummary">Your week starts with one step.</span></div></article>
+          <article class="panel next-panel"><div class="panel-heading"><div><div class="eyebrow">A FRIENDLY REMINDER</div><h3>Progress, not pressure.</h3></div><span class="stat-icon green">✦</span></div><p class="muted">Missed a day? That's okay. You can begin again whenever you're ready. Your progress is personal — there's no appearance-based ranking here.</p><button class="text-button" data-page="mission">Find a small action <span>→</span></button></article>
+        </div>
+        <p class="disclaimer">Prototype note: activity records are self-reported and stored on this device only.</p>
+      </section>
+
+      <section class="page" id="page-mission">
+        <div class="page-intro"><div class="eyebrow">ONE STEP AT A TIME</div><h1>Your daily mission</h1><p class="muted">A short activity that fits your preferences and your day.</p></div>
+        <div class="mission-layout">
+          <article class="mission-feature panel">
+            <div class="mission-topline"><span class="hero-tag">TODAY'S PICK</span><span class="subtle-pill" id="missionLevel">Beginner friendly</span></div>
+            <div class="mission-illustration"><div class="mission-sun"></div><div class="mission-path"></div><span class="mission-person">↗</span><span class="mission-leaf">✳</span></div>
+            <div class="mission-details"><div class="eyebrow" id="missionCategory">WALKING · EASY</div><h2 id="missionTitle">Take a comfortable walk</h2><p class="muted" id="missionDescription">Take a short movement break at a comfortable pace.</p><div class="mission-meta"><span>◷ <b id="missionDuration">10 min</b></span><span>✦ <b id="missionDifficulty">Easy</b></span><span>⌁ <b id="missionType">Walking</b></span></div><div class="mission-actions"><button class="button button-primary" id="completeMission">Mark as completed <span>✓</span></button><button class="button button-secondary" id="anotherMission">Choose another</button></div><p class="inline-note" id="missionStatus" role="status"></p></div>
+          </article>
+          <aside class="panel mission-side"><div class="eyebrow">YOUR PREFERENCES</div><h3>Built around your day</h3><div class="preference-line"><span>Activity level</span><strong id="prefLevel">Beginner</strong></div><div class="preference-line"><span>Preferred activity</span><strong id="prefActivity">Any activity</strong></div><div class="preference-line"><span>Available time</span><strong id="prefTime">10 minutes</strong></div><button class="text-button" data-page="profile">Update preferences →</button><div class="safety-note"><strong>Listen to your body</strong><p>Skip, modify or stop any activity if you feel pain, discomfort or unusual exhaustion.</p></div></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-progress">
+        <div class="page-intro"><div class="eyebrow">YOUR JOURNEY</div><h1>Personal progress</h1><p class="muted">Notice the effort you've made. Every completed mission is a step forward.</p></div>
+        <div class="stats-grid progress-stats">
+          <article class="stat-card"><div class="stat-top"><span>Total missions</span><span class="stat-icon green">✓</span></div><strong id="progressTotal">0</strong><small class="muted">Completed so far</small></article>
+          <article class="stat-card"><div class="stat-top"><span>This week</span><span class="stat-icon purple">◷</span></div><strong id="progressWeek">0</strong><small class="muted">Completed missions</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Minutes this week</span><span class="stat-icon orange">↗</span></div><strong id="progressMinutes">0</strong><small class="muted">Self-reported</small></article>
+        </div>
+        <article class="panel progress-chart"><div class="panel-heading"><div><div class="eyebrow">LAST SEVEN DAYS</div><h3>Your activity pattern</h3></div><span class="subtle-pill">Personal view</span></div><div class="week-bars large-bars" id="progressBars"></div></article>
+        <article class="panel history-panel"><div class="panel-heading"><div><div class="eyebrow">YOUR RECORD</div><h3>Recent activity</h3></div><span class="subtle-pill">Latest first</span></div><div id="activityHistory" class="activity-history"><div class="empty-state">No activities logged yet. Complete your first mission to see it here.</div></div></article>
+      </section>
+
+      <section class="page" id="page-team">
+        <div class="page-intro"><div class="eyebrow">MOVE TOGETHER</div><h1>Team challenge</h1><p class="muted">A shared goal can make movement feel more social and encouraging.</p></div>
+        <div class="team-hero panel"><div class="team-copy"><span class="hero-tag">COMMUNITY CHALLENGE · DEMO</span><h2>Dead Coders Society</h2><p class="muted">Let's build a campus habit, one manageable activity at a time.</p><div class="team-progress-number"><strong id="teamMinutes">180</strong><span>/ 300 minutes</span></div><div class="progress-track"><div class="progress-fill" id="teamProgressFill"></div></div><div class="muted small" id="teamProgressText">60% of the illustrative weekly goal</div></div><div class="team-symbol">◎<span>MOVE<br>TOGETHER</span></div></div>
+        <div class="lower-grid team-lower"><article class="panel"><div class="eyebrow">HOW IT WORKS</div><h3>Shared effort, no pressure</h3><ul class="feature-list"><li>Choose activities that suit your comfort level.</li><li>Log your own activity honestly.</li><li>Celebrate shared milestones, not individual rankings.</li></ul></article><article class="panel"><div class="eyebrow">FUTURE TEAM FEATURES</div><h3>What comes next</h3><p class="muted">Real group creation, invitations and shared activity totals will be connected after the Flask backend is built.</p><span class="subtle-pill">Illustrative demo data</span></article></div>
+        <p class="disclaimer">The team total shown here is sample data. It is not connected to other users.</p>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-intro"><div class="eyebrow">MAKE IT YOURS</div><h1>Profile & settings</h1><p class="muted">Choose preferences that make movement manageable for you.</p></div>
+        <div class="profile-layout">
+          <form class="panel profile-form" id="profileForm">
+            <div class="eyebrow">YOUR PROFILE</div><h3>Personal preferences</h3>
+            <label for="displayName">Display name</label><input id="displayName" name="displayName" maxlength="32" placeholder="What should we call you?" required>
+            <label for="activityLevel">Activity level</label><select id="activityLevel" name="activityLevel"><option>Beginner</option><option>Regular</option><option>Active</option></select>
+            <label for="preferredActivity">Preferred activity</label><select id="preferredActivity" name="preferredActivity"><option value="Any">I'm open to anything</option><option>Walking</option><option>Stretching</option><option>Dancing</option><option>Sports</option><option>Body-weight</option></select>
+            <label for="availableTime">Available time</label><select id="availableTime" name="availableTime"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option></select>
+            <button class="button button-primary" type="submit">Save preferences <span>✓</span></button><p class="inline-note" id="profileStatus" role="status"></p>
+          </form>
+          <aside class="panel privacy-panel"><div class="stat-icon green">⌑</div><h3>Your privacy matters</h3><p class="muted">This prototype stores your profile and activity history in your browser's local storage. It does not send this information to a server.</p><div class="privacy-divider"></div><strong>Demo data controls</strong><p class="muted small">Resetting clears the profile and activity history saved in this browser.</p><button class="button button-danger" id="resetData">Reset demo data</button></aside>
+        </div>
+      </section>
+
+      <footer class="footer"><span>MOVE MATE <i>•</i> SMALL DAILY ACTIONS</span><span>Built for a more active campus.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
